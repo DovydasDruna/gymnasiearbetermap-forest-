@@ -5,14 +5,14 @@ public class CameraController : MonoBehaviour
 {
     [Header("Camera")]
     [SerializeField] private Transform cameratransform;
-    [SerializeField] private float sensitivity = 0.15f;
+    [SerializeField] private float sensitivity = 0.03f;
     [SerializeField] private float minpitch = -90f;
     [SerializeField] private float maxpitch = 90f;
 
     [Header("Crouch Camera")]
     [SerializeField] private float standcameraheight = 3.39f;
     [SerializeField] private float crouchcameraheight = 1.0f;
-    [SerializeField]private float crouchcameraspeed = 8f;
+    [SerializeField] private float crouchcameraspeed = 8f;
 
     private Vector2 lookinput;
     private float pitch;
@@ -23,6 +23,11 @@ public class CameraController : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<Movement>();    
+    }
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false; 
     }
     void Update()
     {
