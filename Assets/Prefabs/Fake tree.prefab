@@ -27,12 +27,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 564778517390534139}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.147, y: 1.769, z: -0.155}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.14700575, y: 0.76900005, z: -0.15500645}
+  m_LocalScale: {x: 0.19999999, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7856219853314225583}
+  m_Father: {fileID: 5089223887442853959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3954591975882033449
 MeshFilter:
@@ -142,7 +142,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3324995055444602291}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 461.31, y: 0.51, z: 522.49}
   m_LocalScale: {x: 1.5827, y: 1.6587, z: 1.6782}
   m_ConstrainProportionsScale: 0
@@ -150,7 +150,7 @@ Transform:
   - {fileID: 2848731057379974829}
   - {fileID: 815167469247975288}
   - {fileID: 2549912232382420255}
-  - {fileID: 6246704122297008602}
+  - {fileID: 5089223887442853959}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!205 &3030235738459760286
@@ -223,8 +223,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.6226206, y: 3.6380687, z: 1}
-  m_Center: {x: -2.3113108, y: 1.3190343, z: 0}
+  m_Size: {x: 5.6226206, y: 3.6380687, z: 2.2645712}
+  m_Center: {x: -2.3113108, y: 1.3190343, z: 0.6322857}
 --- !u!114 &3224673317580601971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,11 +237,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60d5ff6c7971ab24d805e1a216564398, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Traptree
-  branch: {fileID: 0}
-  targetbranchscale: {x: 3.5, y: 1, z: 1}
+  branch: {fileID: 5089223887442853959}
+  targetbranchscale: {x: 6, y: 1, z: 1}
   blockspeed: 6
   killspeed: 18
   killdamage: 999
+  treeshakeduration: 0.8
+  shakeamount: 0.08
+  blockchanse: 40
+  killchance: 35
+  fakechance: 25
+  spawnpoint: {fileID: 0}
 --- !u!1 &5603337804224003485
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,6 +338,38 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5658446914041891338
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5089223887442853959}
+  m_Layer: 0
+  m_Name: BranchPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5089223887442853959
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5658446914041891338}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.5, y: 1, z: 0}
+  m_LocalScale: {x: 0.15, y: 0.5, z: 0.15}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6246704122297008602}
+  m_Father: {fileID: 7856219853314225583}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &7205023869333992845
 GameObject:
   m_ObjectHideFlags: 0
