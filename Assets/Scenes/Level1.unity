@@ -3421,7 +3421,7 @@ MonoBehaviour:
   hpslider: {fileID: 0}
   staminaslider: {fileID: 0}
   spawnpoint: {fileID: 1855065888}
-  freezeduration: 9
+  freezeduration: 7
   statustext: {fileID: 279986510}
 --- !u!4 &1449910228
 Transform:

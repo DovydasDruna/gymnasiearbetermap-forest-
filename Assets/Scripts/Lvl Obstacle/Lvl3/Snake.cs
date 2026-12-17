@@ -9,7 +9,14 @@ public class Snake : MonoBehaviour
     [SerializeField] private Vector3 sankeinput;
     void Start()
     {
-        
+        if(player == null)
+        {
+            GameObject playerobj = GameObject.FindGameObjectWithTag("Player");
+            if(playerobj != null)
+            {
+                player = playerobj.transform;
+            }
+        }
     }
 
     // Update is called once per frame
@@ -25,13 +32,13 @@ public class Snake : MonoBehaviour
             direction = Vector3.ProjectOnPlane(direction, Vector3.up);
             transform.rotation = Quaternion.LookRotation(direction);    
             transform.position += direction * snakespeed * Time.deltaTime;
-            
         }
     }
     public void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            Debug.Log("Touced player");
             Playerhealth playerhealth = other.GetComponent<Playerhealth>();
             if (playerhealth !=null)
             {

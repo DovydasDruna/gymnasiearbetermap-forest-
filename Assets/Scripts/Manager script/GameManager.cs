@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
             return;
         }
     }
-    public void Update()
+    protected virtual void Update()
     {
         int currentsceneindex = SceneManager.GetActiveScene().buildIndex;
 
