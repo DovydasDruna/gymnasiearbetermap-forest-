@@ -12,9 +12,16 @@ public class SBsnake : MonoBehaviour
     [SerializeField] public float detectdistance = 3f;
     [SerializeField] public LayerMask obstacleMask;
 
+    private LastlvlObstacle lvlmanager;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        lvlmanager = FindFirstObjectByType<LastlvlObstacle>();
+        if(lvlmanager != null)
+        {
+            lvlmanager.Registersnake(this);
+        }
     }
     public void Movesnake(Vector3 centerpoint)
     {
